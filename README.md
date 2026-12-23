@@ -42,13 +42,16 @@ nothing, the report says exactly what was covered and killed.
 - **KieDex (Nov 2026)** — BTC/USDT short closed at take-profit,
   **+$2,681.70 USDT** realised (testnet-trading track record).
 
+- **DomainAgents Christmas Logo Hunt (Dec 2026)** — Mission 9 daily
+  winner, US$10 PayPal prize (claim sent, payment pending).
+
 ## Security research
 
 PoC-verified findings, filed through public bug-bounty programs and
 disclosures:
 
-- **QoreChain — "Break QoreChain":** 9 reports acknowledged by the
-  program, references QSR-2026-0863 to QSR-2026-0871, disclosure
+- **QoreChain — "Break QoreChain":** 13 reports acknowledged by the
+  program (QSR-2026-0863..0871, QSR-2026-1405..1408), disclosure
   credit FREEDAY.
 - **Privi:** 13 reports filed (1 Critical, 3 High); the Critical was
   escalated as GitHub Security Advisory **GHSA-44fh-wff2-9vm2**
@@ -62,8 +65,9 @@ disclosures:
 - **BNB Chain Bug Bounty:** tickets #SRC-3471 (P2) and #SRC-3475
   (P3) filed with mainnet-fork PoCs.
 - **Curve:** 1 report filed (GnosisRelayer AMB-origin), awaiting ack.
-- **Keystead:** 2 findings confirmed by the team — one already fixed
-  in release 0.2.0.
+- **Keystead:** 4 Low findings confirmed and recorded by the team
+  at 30 KSTD total (payable after mainnet launch); one earlier fix
+  already shipped in release 0.2.0.
 - **AgentWallet / HiFriendbot:** 2 findings filed (recipient-classifier
   policy bypass, proven end-to-end on a local fork).
 - **Zircuit Finance:** 10 reports filed.
