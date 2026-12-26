@@ -26,3 +26,16 @@ curl -s https://api.timotheia.com/api/drachme/tasks | python3 -c "import json,sy
 90 blocks / 62 niche / 28 settlement / 15 templates in llms.txt match
 GET /api/v1/blocks and /api/v1/templates exactly; bounty $2,140 / 200 paid
 matches GET /api/bounty/payouts. The mismatch above is specific to the Drachme range.
+
+## Primary finding (added same day): Ink parity 6/6 claimed, 5/6 actual
+llms.txt: 'The "Cross-chain token purchase" and "Cross-chain token sale" blocks are live
+(every chain, same body)' — with 6 live deal chains listed (Robinhood, Base, Arc, Ink,
+Elysium, Solana) and Ink's only named exception being template token_price_trigger
+(implying 27/28 blocks on Ink).
+Live data contradicts both numbers:
+- GET https://api.timotheia.com/api/v1/parity : cross_chain_token_purchase and
+  cross_chain_token_sale runsOn [robinhood, base, arc, elysium, solana], missingOn [ink];
+  Ink blocksAvailable 25 of 28 (missing token_price_trigger + both cross-chain token blocks).
+- GET https://api.timotheia.com/api/v1/blocks : both blocks' chains arrays exclude ink (5 chains).
+So the blocks run on 5 of 6 chains, not every chain, and Ink carries 25/28 blocks, not 27/28.
+Repeat: curl -s https://api.timotheia.com/api/v1/parity | python3 -m json.tool | grep -A6 cross_chain_token
